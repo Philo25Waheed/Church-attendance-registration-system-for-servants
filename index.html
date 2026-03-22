@@ -1,0 +1,675 @@
+<!-- ===========================================
+     ملف: index.html
+     الوظيفة: واجهة المستخدم - نموذج تسجيل فقط
+     =========================================== -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النوتة الروحية للخدام</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- خط عربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(145deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .input-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .input-label {
+            display: block;
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .input-label i {
+            color: #3b82f6;
+            margin-left: 0.5rem;
+        }
+        
+        .input-field {
+            width: 100%;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+        
+        .input-field.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        
+        .date-example {
+            background: linear-gradient(145deg, #eff6ff, #dbeafe);
+            border: 2px dashed #3b82f6;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .example-box {
+            background: #3b82f6;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .example-text {
+            color: #1e293b;
+            font-weight: 500;
+        }
+        
+        .activities-title {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .activities-title i {
+            color: #8b5cf6;
+            margin-left: 0.5rem;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 640px) {
+            .activities-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .activity-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.2rem;
+            padding: 1.2rem 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .activity-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .activity-card.selected {
+            border-color: #3b82f6;
+            background: linear-gradient(145deg, #eff6ff, #dbeafe);
+        }
+        
+        .activity-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .activity-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(145deg, #3b82f6, #8b5cf6);
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 1.2rem;
+            border-radius: 1.2rem;
+            width: 100%;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+            margin-top: 1rem;
+        }
+        
+        .btn-submit:hover:not(:disabled) {
+            transform: scale(1.02);
+            box-shadow: 0 20px 30px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        
+        .connection-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        
+        .connection-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        
+        .connection-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: slideDown 0.3s ease;
+            border-right: 5px solid;
+            min-width: 300px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translate(-50%, -100px);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+        }
+        
+        .notification.success {
+            border-right-color: #10b981;
+        }
+        
+        .notification.error {
+            border-right-color: #ef4444;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 1rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hint-text {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .hint-text i {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        
+        <!-- البطاقة الرئيسية -->
+        <div class="card">
+            
+            <!-- العنوان -->
+           <h1 style="font-size: 3.5rem;">⛪ النوتة الروحية للخدام</h1>
+            <div class="subtitle" style="font-size: 1.5rem;">
+            حضور القداس · الافتقاد · تحضير الدرس · حضور الخدمة
+            </div>
+            
+            <!-- حالة الاتصال -->
+            <div id="connectionStatus" class="connection-status connection-warning">
+                <i class="fas fa-sync fa-spin"></i>
+                <span>جاري التحقق من الاتصال...</span>
+            </div>
+
+            <!-- نموذج التسجيل -->
+            <form id="attendanceForm" onsubmit="event.preventDefault();">
+                
+                <!-- حقل الاسم -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-user"></i>
+                        الاسم الثلاثي
+                    </label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        placeholder="مثال: بيتر جمال حنا" 
+                        class="input-field"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <!-- حقل التاريخ - بصيغة يوم-شهر-سنة -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-calendar-alt"></i>
+                        تاريخ الجمعة
+                    </label>
+                    
+                    <div class="date-example">
+                        <span class="example-box">
+                            <i class="far fa-calendar"></i>
+                            25-11-2026
+                        </span>
+                        <span class="example-text">
+                            <strong>صيغة الكتابة:</strong> يوم - شهر - سنة
+                        </span>
+                    </div>
+                    
+                    <input 
+                        type="text" 
+                        id="fridayDate" 
+                        placeholder="25-11-2026" 
+                        class="input-field"
+                        dir="ltr"
+                        autocomplete="off"
+                    >
+                    
+                    <div class="hint-text">
+                        <i class="fas fa-info-circle"></i>
+                        مثال: 25-11-2026 تعني 25 نوفمبر 2026
+                    </div>
+                </div>
+
+                <!-- الأنشطة -->
+                <div>
+                    <div class="activities-title">
+                        <i class="fas fa-tasks"></i>
+                        اختر الأنشطة التي حضرتها
+                    </div>
+                    
+                    <div class="activities-grid">
+                        
+                        <!-- قداس -->
+                        <div class="activity-card" onclick="toggleActivity('mass')" id="massCard">
+                            <span class="activity-emoji">🕯️</span>
+                            <div class="activity-name">حضورالقداس</div>
+                            <input type="checkbox" id="mass" class="hidden">
+                        </div>
+
+                        <!-- افتقاد -->
+                        <div class="activity-card" onclick="toggleActivity('visitation')" id="visitationCard">
+                            <span class="activity-emoji">🏠</span>
+                            <div class="activity-name">الافتقاد</div>
+                            <input type="checkbox" id="visitation" class="hidden">
+                        </div>
+
+                        <!-- تحضير درس -->
+                        <div class="activity-card" onclick="toggleActivity('lesson')" id="lessonCard">
+                            <span class="activity-emoji">📖</span>
+                            <div class="activity-name">تحضير الدرس</div>
+                            <input type="checkbox" id="lesson" class="hidden">
+                        </div>
+
+                        <!-- خدمة -->
+                        <div class="activity-card" onclick="toggleActivity('service')" id="serviceCard">
+                            <span class="activity-emoji">🤝</span>
+                            <div class="activity-name">حضور الخدمة</div>
+                            <input type="checkbox" id="service" class="hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر التسجيل -->
+                <button 
+                    type="button"
+                    onclick="submitAttendance()" 
+                    class="btn-submit"
+                    id="submitBtn"
+                >
+                    <i class="fas fa-check-circle"></i>
+                    تأكيد وتسجيل الحضور
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </form>
+            
+            <!-- توقيع بسيط -->
+            <div class="footer">
+                <i class="far fa-heart"></i>
+                للتسجيل في الأنشطة الكنسية
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        // =====================================
+        // عند تحميل الصفحة
+        // =====================================
+        window.onload = function() {
+            checkConnection();
+        };
+
+        // =====================================
+        // التحقق من الاتصال
+        // =====================================
+        function checkConnection() {
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    const statusDiv = document.getElementById('connectionStatus');
+                    
+                    if (response.success) {
+                        statusDiv.className = 'connection-status connection-success';
+                        statusDiv.innerHTML = `
+                            <i class="fas fa-check-circle"></i>
+                            <span>${response.message}</span>
+                        `;
+                    } else {
+                        statusDiv.className = 'connection-status connection-error';
+                        statusDiv.innerHTML = `
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>${response.message}</span>
+                        `;
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    const statusDiv = document.getElementById('connectionStatus');
+                    statusDiv.className = 'connection-status connection-error';
+                    statusDiv.innerHTML = `
+                        <i class="fas fa-times-circle"></i>
+                        <span>خطأ في الاتصال بالخادم</span>
+                    `;
+                })
+                .testConnection();
+        }
+
+        // =====================================
+        // تفعيل/إلغاء تفعيل النشاط
+        // =====================================
+        function toggleActivity(activityId) {
+            const checkbox = document.getElementById(activityId);
+            const card = document.getElementById(activityId + 'Card');
+            
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+        }
+
+        // =====================================
+        // التحقق من صحة التاريخ (يوم-شهر-سنة)
+        // =====================================
+        function isValidDate(dateString) {
+            if (!dateString) return false;
+            
+            // التحقق من الصيغة DD-MM-YYYY
+            const parts = dateString.split('-');
+            if (parts.length !== 3) return false;
+            
+            const day = parseInt(parts[0], 10);
+            const month = parseInt(parts[1], 10);
+            const year = parseInt(parts[2], 10);
+            
+            if (isNaN(day) || isNaN(month) || isNaN(year)) return false;
+            if (day < 1 || day > 31) return false;
+            if (month < 1 || month > 12) return false;
+            if (year < 2000 || year > 2100) return false;
+            
+            // التحقق من صحة عدد الأيام في الشهر
+            const daysInMonth = new Date(year, month, 0).getDate();
+            if (day > daysInMonth) return false;
+            
+            return true;
+        }
+
+        // =====================================
+        // تحويل التاريخ من يوم-شهر-سنة إلى صيغة مناسبة للخادم
+        // =====================================
+        function convertToServerFormat(dateString) {
+            const parts = dateString.split('-');
+            // حول من DD-MM-YYYY إلى YYYY-MM-DD
+            return `${parts[2]}-${parts[1]}-${parts[0]}`;
+        }
+
+        // =====================================
+        // إضافة تسجيل جديد
+        // =====================================
+        function submitAttendance() {
+            const name = document.getElementById('name').value.trim();
+            const fridayDate = document.getElementById('fridayDate').value.trim();
+            const mass = document.getElementById('mass').checked;
+            const visitation = document.getElementById('visitation').checked;
+            const lesson = document.getElementById('lesson').checked;
+            const service = document.getElementById('service').checked;
+            
+            // التحقق من المدخلات
+            if (!name) {
+                showNotification('❌ الرجاء إدخال الاسم', 'error');
+                document.getElementById('name').focus();
+                return;
+            }
+            
+            if (!fridayDate) {
+                showNotification('❌ الرجاء إدخال التاريخ', 'error');
+                document.getElementById('fridayDate').focus();
+                return;
+            }
+            
+            if (!isValidDate(fridayDate)) {
+                showNotification('❌ التاريخ غير صحيح. استخدم الصيغة: يوم-شهر-سنة (مثال: 25-11-2026)', 'error');
+                document.getElementById('fridayDate').classList.add('error');
+                return;
+            }
+            
+            document.getElementById('fridayDate').classList.remove('error');
+            
+            if (!mass && !visitation && !lesson && !service) {
+                showNotification('❌ الرجاء اختيار نشاط واحد على الأقل', 'error');
+                return;
+            }
+            
+            // تجهيز ملخص الأنشطة
+            const activities = [];
+            if (mass) activities.push('🕯️ قداس');
+            if (visitation) activities.push('🏠 افتقاد');
+            if (lesson) activities.push('📖 درس');
+            if (service) activities.push('🤝 خدمة');
+            
+            // طلب التأكيد
+            if (!confirm(`تأكيد تسجيل الحضور:\n\nالاسم: ${name}\nالتاريخ: ${fridayDate}\n\nالأنشطة: ${activities.join(' - ')}`)) {
+                return;
+            }
+            
+            // تعطيل الزر أثناء الإرسال
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التسجيل...';
+            
+            // تحويل التاريخ إلى الصيغة المناسبة للخادم (YYYY-MM-DD)
+            const serverDate = convertToServerFormat(fridayDate);
+            
+            // إرسال البيانات إلى الخادم
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    // إعادة الزر لحالته الطبيعية
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    
+                    if (response.success) {
+                        showNotification('✅ ' + response.message, 'success');
+                        
+                        // تفريغ النموذج
+                        document.getElementById('name').value = '';
+                        document.getElementById('fridayDate').value = '';
+                        
+                        // إلغاء تحديد الأنشطة
+                        ['mass', 'visitation', 'lesson', 'service'].forEach(id => {
+                            document.getElementById(id).checked = false;
+                            document.getElementById(id + 'Card').classList.remove('selected');
+                        });
+                    } else {
+                        showNotification(response.message, 'error');
+                    }
+                })
+                .withFailureHandler(function(error) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    showNotification('❌ خطأ في الاتصال بالخادم', 'error');
+                })
+                .addAttendance(name, serverDate, mass, visitation, lesson, service);
+        }
+
+        // =====================================
+        // إظهار الإشعارات
+        // =====================================
+        function showNotification(message, type) {
+            // إزالة أي إشعار سابق
+            const oldNotification = document.querySelector('.notification');
+            if (oldNotification) oldNotification.remove();
+            
+            // إنشاء إشعار جديد
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = message;
+            
+            document.body.appendChild(notification);
+            
+            // إخفاء الإشعار بعد 3 ثوان
+            setTimeout(() => {
+                notification.style.animation = 'slideDown 0.3s reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // تحسين إدخال التاريخ (تنسيق تلقائي)
+        document.getElementById('fridayDate').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0,2) + '-' + value.slice(2);
+            }
+            if (value.length >= 5) {
+                value = value.slice(0,5) + '-' + value.slice(5,9);
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
